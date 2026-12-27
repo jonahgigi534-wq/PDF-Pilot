@@ -6,7 +6,7 @@ cloud. Everything runs **100% locally and offline** on your machine.
 
 
    
-## V Download Below V
+## Download
 
 **[Download the latest PDFPilot installer for Windows](https://github.com/jonahgigi534-wq/PDF-Pilot/releases/latest)**
 
@@ -25,7 +25,8 @@ licensed, so PDFPilot stays free to use and distribute. Licensed under the
 
 ## Install
 
-Grab `PDFPilot-Setup-<version>.exe` from the releases folder (or build it
+Grab `PDFPilot-Setup-<version>.exe` from the
+[latest release](https://github.com/jonahgigi534-wq/PDF-Pilot/releases/latest) (or build it
 yourself, below), run it, and pick an install folder. That's it - no product
 key, no sign-in. Windows SmartScreen may warn that the app is unsigned; click
 **More info → Run anyway** (code-signing certificates cost money, and this
@@ -65,13 +66,11 @@ re-installs manually. Delta updates mean only the changed parts download, not
 the whole installer each time. A small toast appears when an update is ready,
 with a **Restart now** button.
 
-**To enable it (one-time setup by the publisher):**
-
-1. Create a **public** GitHub repository named `PDFPilot`.
-2. In `package.json`, under `build.publish`, replace `YOUR_GITHUB_USERNAME`
-   with your GitHub username.
-3. Create a [personal access token](https://github.com/settings/tokens) with
-   the `repo` scope and set it in your shell: `set GH_TOKEN=ghp_yourtoken`.
+**One-time setup for the publisher:** create a
+[personal access token](https://github.com/settings/tokens) with the `repo`
+scope and set it in your shell: `set GH_TOKEN=ghp_yourtoken`. If you publish
+from a fork, also change `owner` and `repo` under `build.publish` in
+`package.json`.
 
 **To ship an update:** bump `"version"` in `package.json` (e.g. `0.1.1`),
 rebuild the OCR sidecar if it changed (`npm run build:sidecar`), then run:
@@ -81,9 +80,8 @@ npm run release
 ```
 
 That builds the installer and uploads it plus the `latest.yml` manifest to a
-GitHub release. Every installed copy picks it up automatically within a few
-hours (or on next launch). Until this setup is done, the app simply skips the
-update check - everything else works normally.
+**draft** GitHub release. Publish the draft on GitHub to make it live; installed
+copies then pick it up automatically within a few hours (or on next launch).
 
 ## Using PDFPilot
 
@@ -104,7 +102,7 @@ Ctrl+Y) until you close the app.
   press Enter. PDFPilot removes the original text (really removes it from the
   file where possible) and redraws your text in a matching size and font
   style. Best for small fixes - a typo, a date, a name. For rewriting whole
-  paragraphs, wait for "Edit in Word mode" (planned, see below).
+  paragraphs, use **Word mode…** (see below).
 - **Edit scan** - edit text on scanned or photocopied pages, where the "text"
   is really just image pixels. Click a line: PDFPilot runs OCR on that page,
   then lets you retype the recognised text. On commit it paints over the
